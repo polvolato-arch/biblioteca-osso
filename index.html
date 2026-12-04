@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro de Documentação OSSO</title>
+<style>
+:root{--bg:#fff;--fg:#000;--mut:#6b6b6b;--line:#000;--soft:#f2f2f2;--ok:#0a7a3c;--bad:#b3261e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--fg:#fff;--mut:#9a9a9a;--line:#fff;--soft:#161616;--ok:#4cc27f;--bad:#ff7b72;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.w{max-width:980px;margin:0 auto;padding-bottom:60px}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;padding:20px 0 6px}
+h1{font-size:22px;margin:0;text-transform:uppercase}
+nav a{color:var(--fg);text-decoration:none;margin-left:18px;font-weight:700}
+nav a:hover{text-decoration:underline}
+.intro{max-width:620px;margin:14px 0 22px}
+.dots{overflow:hidden;white-space:nowrap;margin:10px 0;letter-spacing:.1em}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:9px 10px;min-width:0}
+input[type=search]{flex:1 1 240px}
+select{flex:1 1 160px;font-weight:700}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.cnt{color:var(--mut);margin:8px 0 0;font-size:13px}
+.it{border-top:1px dotted var(--line);padding:14px 0}
+.hd{display:flex;gap:12px;cursor:pointer;align-items:flex-start;background:none;border:0;width:100%;text-align:left;padding:0}
+.pl{font-size:24px;line-height:1;font-weight:700;width:18px;flex:none}
+.cv,.cvx{width:46px;height:64px;flex:none;object-fit:cover;border:1px solid var(--line);background:var(--soft)}
+.cvx{display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:11px;text-transform:uppercase;text-align:center}
+.tx{min-width:0}
+.t{font-weight:700;text-transform:uppercase;overflow-wrap:anywhere}
+.a,.m{display:block}
+.m{color:var(--mut);font-size:13px;margin-top:2px}
+.dt{display:none;margin:12px 0 0 30px}
+.it.o .dt{display:block}
+.big{width:min(220px,100%);height:auto;border:1px solid var(--line);margin:0 0 12px;display:block}
+dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0 0 12px}
+dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.b{font-weight:700;cursor:pointer}
+.b:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+form.rq{display:none;margin-top:10px;gap:8px;flex-direction:column;max-width:420px}
+form.rq.s{display:flex}
+form.rq input,form.rq textarea{width:100%}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.sm{font-size:12px;color:var(--mut)}
+.more{margin:18px 0}
+footer{margin-top:30px;font-size:13px;color:var(--mut)}
+footer details{margin-top:10px}
+.adm{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);padding:10px 12px;margin:8px 0 18px;background:var(--soft)}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);overflow-y:auto;padding:12px}
+.pn{background:var(--bg);color:var(--fg);border:1px solid var(--line);max-width:560px;margin:0 auto;padding:16px}
+.pn h2{margin:0 0 12px;font-size:18px;text-transform:uppercase}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pb{display:block;text-align:center;border:1px solid var(--line);padding:12px 8px;cursor:pointer;font-weight:700}
+.pb:hover{background:var(--fg);color:var(--bg)}
+.pv{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.pv img{height:120px;max-width:48%;object-fit:contain;border:1px solid var(--line);background:var(--soft)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.fg label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+.fg .f{grid-column:1/-1}
+.fg input,.fg select{width:100%}
+.ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#st{min-height:1.2em}
+.err{color:var(--bad)}.okk{color:var(--ok)}
+[hidden]{display:none!important}
+@media(max-width:520px){dl{grid-template-columns:90px 1fr}.dt{margin-left:0}.fg{grid-template-columns:1fr}}
+</style></head><body><div class="w"><div style="border:1px solid var(--line);padding:8px 12px;margin:12px 0;background:var(--soft);font-size:13px"><b>Versão de demonstração.</b> Os itens e pedidos feitos aqui ficam só neste browser e não vão para a folha. Palavra-passe de administração: <b>demo</b>.</div>
+<header><h1>Centro de Documentação</h1>
+<nav><a href="https://www.osso.pt">OSSO</a><a href="https://arquivo.osso.pt">Arquivo</a><a href="mailto:ossocultural@gmail.com">Contacto</a></nav></header>
+<p class="intro">Livros, revistas, partituras, discos e filmes da biblioteca da OSSO, em São Gregório, Caldas da Rainha. Pesquise, e peça o que quiser consultar ou levar emprestado.</p>
+<div class="adm" id="adm" hidden><span><b>Modo administração.</b></span><span class="row"><button class="b" id="nw" type="button">+ Novo item (foto)</button><button class="b" id="out" type="button">Sair</button></span></div>
+<div class="dots" aria-hidden="true">…………………………………………………………………………………………………………………………………………………………………</div>
+<div class="ctl">
+<input type="search" id="q" placeholder="Título, autor, editora, tema…" aria-label="Pesquisar">
+<select id="k" aria-label="Coleção"><option value="">Todas as coleções</option></select>
+<select id="c" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+<select id="y" aria-label="Ordenar"><option value="t">A–Z</option><option value="n">Mais recentes</option></select>
+</div>
+<p class="cnt" id="cnt">A carregar o catálogo…</p>
+<div id="list"></div>
+<div class="more"><button class="b" id="more" type="button" hidden>Mostrar mais +</button></div>
+<footer>Os dados pessoais indicados num pedido servem apenas para responder a esse pedido.
+<details id="lg"><summary>Administração</summary>
+<form id="lf" class="row" style="margin-top:8px"><input id="lk" type="password" placeholder="Palavra-passe" autocomplete="current-password" aria-label="Palavra-passe de administração"><button class="b" type="submit">Entrar</button></form>
+<p class="sm err" id="le"></p></details></footer>
+</div>
+
+<div id="ov" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="ovt">
+<h2 id="ovt">Novo item</h2>
+<div class="ph">
+<label class="pb" for="pc">1 · Foto da capa</label><input id="pc" type="file" accept="image/*" capture="environment" hidden>
+<label class="pb" for="pf">2 · Foto da ficha técnica</label><input id="pf" type="file" accept="image/*" capture="environment" hidden>
+</div>
+<div class="pv" id="pv"></div>
+<div class="row" style="align-items:center"><button class="b" id="ai" type="button">Ler dados com IA</button><span class="sm" id="ais"></span></div>
+<form id="ef" autocomplete="off">
+<div class="fg">
+<label class="f">Título<input id="f_t" required></label>
+<label class="f">Autor(es)<input id="f_a" placeholder="Apelido, Nome; Apelido, Nome"></label>
+<label>Editora<input id="f_e" list="el"></label>
+<label>Ano<input id="f_y" inputmode="numeric" maxlength="9"></label>
+<label>Língua<input id="f_l" placeholder="Português, Inglês"></label>
+<label>Formato<input id="f_f" list="fl"></label>
+<label>Categoria<input id="f_c" list="cl"></label>
+<label>Coleção<select id="f_k"><option>Biblioteca</option><option>Biblioteca Júnior</option><option>Musicoteca</option><option>Cinemateca</option></select></label>
+</div>
+<datalist id="el"></datalist><datalist id="fl"></datalist><datalist id="cl"></datalist>
+<div class="ac"><button class="b" type="submit" id="sv">Guardar na folha</button><button class="b" type="button" id="ca">Cancelar</button><button class="b" type="button" id="dl" hidden>Apagar item</button></div>
+<p class="sm" id="st" role="status"></p>
+</form></div></div>
+
+<script>
+/* SIMULADOR DE DEMONSTRAÇÃO: substitui o Google Apps Script. Dados novos ficam só neste browser. */
+(function(){
+var LS="osso_demo",base=null;
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"")||{add:[],edit:{},del:[]}}catch(e){return {add:[],edit:{},del:[]}}}
+function save(s){try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){throw new Error("A memória do browser encheu. Apague itens de teste ou limpe os dados do site.")}}
+function cat(){return (base?Promise.resolve(base):fetch("items.json").then(function(r){return r.json()}).then(function(j){base=j;return j})).then(function(b){
+  var s=load();return b.concat(s.add).filter(function(d){return s.del.indexOf(d.id)<0}).map(function(d){return Object.assign({cv:""},d,s.edit[d.id]||{})})})}
+var api={
+ getCatalog:function(){return cat()},
+ checkAdmin:function(k){if(k!=="demo")throw new Error("Na demonstração a palavra-passe é: demo");return true},
+ requestItem:function(r){if(!r.n||!r.e)throw new Error("Indique o nome e um email válido.");console.log("Pedido (demonstração, não enviado):",r);return new Promise(function(ok){setTimeout(function(){ok(true)},500)})},
+ extractFromPhotos:function(k,c,f){return new Promise(function(ok){setTimeout(function(){ok({t:"(Demonstração) Título lido da capa",a:"Apelido, Nome",e:"Editora exemplo",y:"2024",l:"Português",f:"Livro (capa mole)",c:"Arquitectura",k:"Biblioteca"})},1200)})},
+ saveItem:function(k,item,cover){var s=load(),it={t:item.t,a:item.a,e:item.e,y:item.y,l:item.l,f:item.f,c:item.c,k:item.k},id;
+  if(item.ref){id=item.ref;var cur=Object.assign({},s.edit[id]||{},it);if(cover)cur.cv=cover;s.edit[id]=cur}
+  else{id="n"+Date.now();it.id=id;it.cv=cover||"";s.add.push(it)}
+  save(s);return {ref:id}},
+ deleteItem:function(k,ref,t){var s=load();s.add=s.add.filter(function(d){return d.id!==ref});if(ref.charAt(0)==="b")s.del.push(ref);delete s.edit[ref];save(s);return true}
+};
+function Runner(ok,ko){return new Proxy({},{get:function(_,n){
+  if(n==="withSuccessHandler")return function(f){return Runner(f,ko)};
+  if(n==="withFailureHandler")return function(f){return Runner(ok,f)};
+  return function(){var a=arguments;Promise.resolve().then(function(){return api[n].apply(null,a)}).then(function(v){ok&&ok(v)},function(e){ko&&ko(e)})}}})}
+window.google={script:{run:Runner(null,null)}};
+})();
+</script>
+<script>
+var $=function(i){return document.getElementById(i)};
+var N=function(s){return (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var gs=function(fn){var a=[].slice.call(arguments,1);return new Promise(function(ok,ko){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(ko);r[fn].apply(r,a)})};
+var emsg=function(x,d){return (x&&x.message?String(x.message).replace(/^Error:\s*/,""):"")||d};
+var D=[],R=[],shown=0,KEY="",editing=null,cov=null,fic=null,dupOK=false,delArm=false;
+var P=40,thumb=function(id,w){if(String(id).indexOf("data:")==0)return id;return "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w"+w};
+function idx(d){d.s=N([d.t,d.a,d.e,d.c,d.f,d.k,d.l,d.y].join(" "))}
+function uniq(key){return Array.from(new Set(D.map(function(d){return d[key]}).filter(Boolean))).sort(function(a,b){return a.localeCompare(b,"pt")})}
+function fillFilters(){
+  var keep={k:$("k").value,c:$("c").value};
+  [["k","Todas as coleções"],["c","Todas as categorias"]].forEach(function(p){
+    var v=uniq(p[0]);$(p[0]).innerHTML="";$(p[0]).add(new Option(p[1],""));v.forEach(function(x){$(p[0]).add(new Option(x,x))});
+    $(p[0]).value=v.indexOf(keep[p[0]])>=0?keep[p[0]]:"";
+  });
+  [["el","e"],["fl","f"],["cl","c"]].forEach(function(p){$(p[0]).innerHTML=uniq(p[1]).map(function(x){return '<option value="'+esc(x)+'">'}).join("")});
+}
+function row(d){
+  var m=[d.k,d.f,d.y].filter(Boolean).join(" · ");
+  var th=d.cv?'<img class="cv" referrerpolicy="no-referrer" src="'+thumb(d.cv,200)+'" alt="" loading="lazy">':'<span class="cvx" aria-hidden="true">'+esc((d.f||d.k||"").slice(0,5))+'</span>';
+  var f=[["Autor",d.a],["Editora",d.e],["Ano",d.y],["Língua",d.l],["Formato",d.f],["Coleção",d.k],["Categoria",d.c]].filter(function(x){return x[1]}).map(function(x){return "<dt>"+x[0]+"</dt><dd>"+esc(x[1])+"</dd>"}).join("");
+  var big=d.cv?'<img class="big" referrerpolicy="no-referrer" src="'+thumb(d.cv,500)+'" alt="Capa de '+esc(d.t)+'" loading="lazy">':"";
+  var ad=KEY?'<button class="b" type="button" data-e="'+esc(d.id)+'">Editar / foto</button>':"";
+  return '<div class="it" data-id="'+esc(d.id)+'"><button class="hd" type="button" aria-expanded="false"><span class="pl">+</span>'+th+'<span class="tx"><span class="t">'+esc(d.t)+'</span>'+(d.a?'<span class="a">'+esc(d.a)+'</span>':"")+'<span class="m">'+esc(m)+'</span></span></button>'+
+  '<div class="dt">'+big+'<dl>'+f+'</dl><div class="row"><button class="b" type="button" data-r="1">Pedir</button>'+ad+'</div>'+
+  '<form class="rq" data-id="'+esc(d.id)+'"><input name="n" placeholder="Nome" required autocomplete="name"><input name="e" type="email" placeholder="Email" required autocomplete="email"><textarea name="m" rows="3" placeholder="Mensagem (opcional): consulta no local, empréstimo, datas…"></textarea><div class="hp"><input name="honey" tabindex="-1" autocomplete="off" aria-hidden="true"></div><div class="row"><button class="b" type="submit">Enviar pedido</button></div><span class="sm rs" role="status">O pedido chega à equipa da OSSO por email.</span></form></div></div>';
+}
+function draw(reset){
+  if(reset){$("list").innerHTML="";shown=0}
+  var s=R.slice(shown,shown+P);$("list").insertAdjacentHTML("beforeend",s.map(row).join(""));shown+=s.length;
+  $("more").hidden=shown>=R.length;$("cnt").textContent=R.length+(R.length==1?" item":" itens");
+}
+function run(){
+  var q=N($("q").value).split(/\s+/).filter(Boolean),k=$("k").value,c=$("c").value;
+  R=D.filter(function(d){return (!k||d.k==k)&&(!c||d.c==c)&&q.every(function(w){return d.s.indexOf(w)>=0})});
+  R.sort($("y").value=="n"?function(a,b){return (+b.y||0)-(+a.y||0)||a.t.localeCompare(b.t,"pt")}:function(a,b){return a.t.localeCompare(b.t,"pt")});
+  draw(true);
+}
+["q","k","c","y"].forEach(function(i){$(i).addEventListener("input",run)});
+$("more").onclick=function(){draw(false)};
+$("list").addEventListener("error",function(e){var i=e.target;if(i.tagName=="IMG"){var s=document.createElement("span");s.className="cvx";s.textContent="sem capa";i.replaceWith(s)}},true);
+$("list").addEventListener("click",function(e){
+  var h=e.target.closest(".hd");
+  if(h){var it=h.parentNode,o=it.classList.toggle("o");h.setAttribute("aria-expanded",o);h.querySelector(".pl").textContent=o?"−":"+";return}
+  var r=e.target.closest("[data-r]");if(r){r.closest(".dt").querySelector("form.rq").classList.toggle("s");return}
+  var ed=e.target.closest("[data-e]");if(ed){openEd(D.filter(function(x){return x.id==ed.dataset.e})[0])}
+});
+$("list").addEventListener("submit",function(e){
+  e.preventDefault();var f=e.target,d=D.filter(function(x){return x.id==f.dataset.id})[0],v=function(n){return f.elements[n].value},rs=f.querySelector(".rs"),b=f.querySelector("button[type=submit]");
+  b.disabled=true;rs.className="sm rs";rs.textContent="A enviar…";
+  gs("requestItem",{n:v("n"),e:v("e"),m:v("m"),t:d.t,k:d.k,honey:v("honey")}).then(function(){rs.className="sm rs okk";rs.textContent="Pedido enviado. A equipa da OSSO responde por email.";f.reset()}).catch(function(x){rs.className="sm rs err";rs.textContent=emsg(x,"Não foi possível enviar. Tente outra vez.");b.disabled=false});
+});
+
+/* ---------- administração ---------- */
+var st=function(m,c){$("st").textContent=m||"";$("st").className="sm "+(c||"")};
+function setAdmin(on){$("adm").hidden=!on;$("lg").hidden=on;run()}
+$("lf").onsubmit=function(e){
+  e.preventDefault();var k=$("lk").value;$("le").textContent="";if(!k)return;
+  gs("checkAdmin",k).then(function(){KEY=k;try{sessionStorage.setItem("osso_k",k)}catch(x){}$("lk").value="";setAdmin(true)}).catch(function(x){$("le").textContent=emsg(x,"Não foi possível entrar.")});
+};
+$("out").onclick=function(){KEY="";try{sessionStorage.removeItem("osso_k")}catch(x){}setAdmin(false)};
+function prev(){
+  $("pv").innerHTML="";
+  var add=function(src,alt){var i=document.createElement("img");i.src=src;i.alt=alt;$("pv").appendChild(i)};
+  if(cov)add(cov,"Capa");else if(editing&&editing.cv)add(thumb(editing.cv,300),"Capa atual");
+  if(fic)add(fic,"Ficha técnica");
+}
+function openEd(d){
+  editing=d||null;cov=null;fic=null;dupOK=false;delArm=false;
+  $("ovt").textContent=d?"Editar item":"Novo item";
+  ["t","a","e","y","l","f","c"].forEach(function(k){$("f_"+k).value=d?d[k]||"":""});
+  $("f_k").value=d?d.k:"Biblioteca";$("f_k").disabled=!!d;
+  $("pc").value="";$("pf").value="";$("ais").textContent="";st("");
+  $("dl").hidden=!d;$("dl").textContent="Apagar item";$("dl").disabled=false;$("sv").disabled=false;
+  prev();$("ov").hidden=false;$("ov").scrollTop=0;
+}
+function closeEd(){$("ov").hidden=true;editing=null}
+$("ca").onclick=closeEd;
+$("nw").onclick=function(){openEd(null)};
+function squash(file){
+  return new Promise(function(ok,ko){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){var s=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");
+      c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.8))};
+    im.onerror=function(){URL.revokeObjectURL(u);ko(new Error("Não consegui abrir a imagem."))};
+    im.src=u;
+  });
+}
+$("pc").onchange=function(e){var f=e.target.files[0];if(!f)return;squash(f).then(function(d){cov=d;prev()}).catch(function(x){st(emsg(x),"err")})};
+$("pf").onchange=function(e){var f=e.target.files[0];if(!f)return;squash(f).then(function(d){fic=d;prev()}).catch(function(x){st(emsg(x),"err")})};
+$("ai").onclick=function(){
+  if(!cov&&!fic){$("ais").textContent="Tire primeiro a foto da capa.";return}
+  $("ai").disabled=true;$("ais").textContent="A ler as fotos…";
+  gs("extractFromPhotos",KEY,cov,fic).then(function(r){
+    ["t","a","e","y","l","f","c"].forEach(function(k){if(typeof r[k]=="string"&&r[k].trim())$("f_"+k).value=r[k].trim()});
+    if(!editing&&["Biblioteca","Biblioteca Júnior","Musicoteca","Cinemateca"].indexOf(r.k)>=0)$("f_k").value=r.k;
+    $("ais").textContent="Dados preenchidos. Confirme e corrija antes de guardar.";
+  }).catch(function(x){$("ais").textContent=emsg(x,"Não foi possível ler as fotos. Preencha à mão.")}).then(function(){$("ai").disabled=false});
+};
+function reload(){return gs("getCatalog",true).then(function(r){D=r;D.forEach(idx);fillFilters();run()})}
+$("ef").onsubmit=function(e){
+  e.preventDefault();
+  var v=function(k){return $("f_"+k).value.trim()},t=v("t");
+  if(!t){st("Falta o título.","err");return}
+  if(!editing&&!dupOK&&D.some(function(d){return N(d.t)==N(t)})){dupOK=true;st("Já existe um item com este título. Carregue em Guardar outra vez para confirmar.","err");return}
+  $("sv").disabled=true;st("A guardar…");
+  var item={ref:editing?editing.id:"",t0:editing?editing.t:"",t:t,a:v("a"),e:v("e"),y:v("y"),l:v("l"),f:v("f"),c:v("c"),k:$("f_k").value};
+  gs("saveItem",KEY,item,cov).then(function(){return reload()}).then(closeEd).catch(function(x){st(emsg(x,"Não foi possível guardar."),"err");$("sv").disabled=false});
+};
+$("dl").onclick=function(){
+  if(!editing)return;
+  if(!delArm){delArm=true;$("dl").textContent="Confirmar: apagar da folha";return}
+  $("dl").disabled=true;st("A apagar…");
+  gs("deleteItem",KEY,editing.id,editing.t).then(function(){return reload()}).then(closeEd).catch(function(x){st(emsg(x,"Não foi possível apagar."),"err");$("dl").disabled=false});
+};
+
+/* ---------- arranque ---------- */
+gs("getCatalog",false).then(function(r){D=r;D.forEach(idx);fillFilters();run()}).catch(function(){$("cnt").textContent="Não foi possível carregar o catálogo. Recarregue a página."}).then(function(){
+  var k="";try{k=sessionStorage.getItem("osso_k")||""}catch(x){}
+  if(k)gs("checkAdmin",k).then(function(){KEY=k;setAdmin(true)}).catch(function(){try{sessionStorage.removeItem("osso_k")}catch(x){}});
+});
+</script></body></html>
